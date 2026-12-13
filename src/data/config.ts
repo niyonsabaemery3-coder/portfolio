@@ -1,0 +1,45 @@
+/* ===== EDIT HERE: all content, pricing and links live in CONFIG ===== */
+const mk=(kl: string, ko: string[], fo: string[])=>[{k:"kind",l:kl,t:"select",o:ko},{k:"purpose",l:"What is the main purpose?",t:"area"},{k:"features",l:"Which features do you want?",t:"chips",o:fo},{k:"state",l:"Is this a new or an existing project?",t:"select",o:["New project","Existing project"]},{k:"time",l:"Preferred completion timeline?",t:"select",o:["Under 2 weeks","2 to 4 weeks","1 to 2 months","Flexible"]}];
+export const CONFIG={
+ currency:"RWF",
+ contact:{phone:"+250794185779",whatsapp:"+250794185779"},
+ rules:{featurePct:0,rushPct:0,existingPct:0},
+ pricesAreConfirmed:true,
+ aboutMe:"I'm Niyonsaba Emery, a Software Developer | Web & Mobile Application Developer. I study Level 5 Software Development at CPEC Saint Babeth TSS, Rwanda.",
+ yearsExperience:3,
+ stack:[
+  {g:"Languages",i:[["JavaScript", "used"], ["TypeScript", "used"], ["Python", "used"], ["PHP", "used"], ["Dart", "used"], ["HTML5", "used"], ["CSS3", "used"], ["SQL", "used"]]},
+  {g:"Frontend",i:[["React.js", "used"], ["Next.js", "used"], ["Vite", "used"], ["Bootstrap", "used"], ["Tailwind CSS", "used"], ["Responsive Web Design", "used"], ["CSS Animations", "used"]]},
+  {g:"Backend",i:[["Node.js", "used"], ["Express.js", "used"], ["PHP", "used"], ["REST API Development", "used"], ["Authentication & Authorization", "used"]]},
+  {g:"Databases",i:[["MySQL", "used"], ["PostgreSQL", "used"], ["MariaDB", "used"], ["Firestore", "used"], ["Firebase Realtime Database", "used"], ["MongoDB", "used"], ["SQLite", "used"]]},
+  {g:"Mobile",i:[["Flutter", "used"], ["Android Development", "used"], ["GetX", "used"], ["Provider", "used"], ["Riverpod", "used"]]},
+  {g:"Cloud and deployment",i:[["Firebase Authentication", "used"], ["Firebase Storage", "used"], ["Firebase Hosting", "used"], ["Cloudflare", "used"], ["Vercel", "used"], ["Netlify", "used"], ["Render", "used"]]},
+  {g:"Tools",i:[["Git", "used"], ["GitHub", "used"], ["VS Code", "used"], ["Android Studio", "used"], ["Postman", "used"], ["npm", "used"], ["Figma", "used"], ["Linux", "used"], ["Windows", "used"]]},
+  {g:"Other areas",i:[["UI/UX Design", "used"], ["Database Design", "used"], ["Data Analysis", "used"], ["Data Cleaning", "used"], ["Machine Learning Fundamentals", "learning"], ["Blockchain Fundamentals", "learning"], ["Solidity Fundamentals", "learning"]]}],
+ journey:[{when:"Current",t:"Level 5 Software Development",p:"CPEC Saint Babeth TSS, Rwanda."},{when:"Projects",t:"School website and management platform",p:"Built for CPEC Saint Babeth TSS."},{when:"April 2026",t:"Professional courses completed",p:"MySQL, MongoDB, React with Tailwind CSS, and Node.js backend (EdTech Solutions)."}],
+ projects:[{n:"CPEC Saint Babeth TSS",p:"School website and management platform.",tech:["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "Firebase"],gh:"https://github.com/niyonsabaemery3-coder/CPEC_Saint_Babeth",live:"https://saith-babeth-tss.onrender.com/"},
+  {n:"Freelock",p:"Add a short description.",tech:[],gh:"",live:"https://freelock.onrender.com/"},
+  {n:"Portfolio Project",p:"Add a short description.",tech:[],gh:"",live:"https://portfolioproject.io/"},
+  {n:"Photo Connector",p:"Add a short description.",tech:[],gh:"",live:"https://photo-connector.onrender.com/"},
+  {n:"School Management System",p:"Add a short description.",tech:[],gh:"",live:"https://school-managment-system-k408.onrender.com/"}],
+ certificates:[{img:"assets/certs/node.webp",desc:"Backend Development with Node, EdTech Solutions, April 2026",demo:0},
+  {img:"assets/certs/react.webp",desc:"Frontend Development with React JS and Tailwind CSS, EdTech Solutions, April 2026",demo:0},
+  {img:"assets/certs/mongodb.webp",desc:"NoSQL Databases with MongoDB, EdTech Solutions, April 2026",demo:0},
+  {img:"assets/certs/mysql.webp",desc:"Database with MySQL, EdTech Solutions, April 2026",demo:0}],
+ socials:[{n:"Instagram",h:"@_emery_30",u:"https://www.instagram.com/_emery_30/"},{n:"Facebook",h:"scottyedmond",u:"https://web.facebook.com/scottyedmond"},{n:"GitHub",h:"niyonsabaemery3-coder",u:"https://github.com/niyonsabaemery3-coder"},{n:"LinkedIn",h:"Niyonsaba Emery",u:"https://www.linkedin.com/in/niyonsaba-emery-aa26543a5/"},{n:"Email",h:"niyonsabaemery3@gmail.com",u:"mailto:niyonsabaemery3@gmail.com"},{n:"Email",h:"scottyedmond1@gmail.com",u:"mailto:scottyedmond1@gmail.com"}],
+ feedback:[] as {name:string;role:string;text:string}[],
+ tiers:[
+  {id:"starter",name:"Starter",mult:1,inc:["Core pages or screens","Responsive layout","1 revision round"]},
+  {id:"standard",name:"Standard",mult:2,inc:["More pages or features","Database or login if needed","2 revision rounds","Deployment help"]},
+  {id:"advanced",name:"Advanced",mult:3.5,inc:["Complex features","Admin dashboard","Testing","Deployment and handover"]}],
+ services:[
+  {id:"web",name:"Website Development",on:1,prices:{starter:500000,standard:850000} as Record<string,number>,desc:"A website for your business, school or brand.",deliver:["Responsive pages","Contact form","Online deployment"],tech:["HTML","CSS","JavaScript","React"],proj:["CPEC Saint Babeth TSS"],qs:mk("What kind of website do you need?",["Business","Portfolio","School or institution","Online shop","Blog","Other"],["Contact form","Gallery","Admin area","Online payments"])},
+  {id:"webapp",name:"Web Application Development",on:1,prices:{starter:1500000} as Record<string,number>,desc:"An online system where people log in and use features.",deliver:["User accounts","Dashboards","API and database"],tech:["React","Next.js","Node.js","Firebase"],proj:["Rwanda Exams Platform"],qs:mk("What kind of web app do you need?",["Dashboard","Booking or ordering","Learning platform","Internal tool","Other"],["User accounts","Admin dashboard","Notifications","Reports","File uploads"])},
+  {id:"mobile",name:"Mobile Application Development",on:1,prices:{} as Record<string,number>,desc:"A mobile app for phones.",deliver:["Android app build","Backend connection","Clean UI"],tech:["Flutter","Dart","Firebase"],proj:[],qs:mk("What kind of mobile app do you need?",["Information app","Booking or ordering","Learning","Utility","Other"],["User login","Push notifications","Offline mode","Maps","Payments"])},
+  {id:"uiux",name:"UI/UX Design",on:1,prices:{} as Record<string,number>,desc:"Clear, easy-to-use screen designs.",deliver:["Wireframes","Visual design","Clickable prototype"],tech:["Figma or similar","CSS"],proj:[],qs:mk("What do you need designed?",["Website","Web app","Mobile app","Redesign of an existing UI"],["Wireframes","Brand colors and type","Prototype","Design handoff"])},
+  {id:"backend",name:"Backend Development",on:1,prices:{} as Record<string,number>,desc:"The behind-the-scenes logic that powers your app.",deliver:["REST API","Authentication","Documentation"],tech:["Node.js","Express","Firebase"],proj:["CPEC Saint Babeth TSS"],qs:mk("What should the backend do?",["REST API","Authentication","Payments or orders","Reports","Other"],["User roles","Email sending","File storage","Admin endpoints"])},
+  {id:"db",name:"Database Integration",on:1,prices:{} as Record<string,number>,desc:"A safe place to store and manage your data.",deliver:["Schema design","Data migration","Connection and testing"],tech:["MongoDB","Firestore"],proj:[],qs:mk("What data do you need to store?",["Users","Products or orders","Students or records","Content","Other"],["Search","Backups","Import existing data","Reports"])},
+  {id:"mis",name:"Management Information System (MIS)",on:1,prices:{starter:3000000} as Record<string,number>,desc:"Records, reports and daily operations in one system.",deliver:["Student and staff records","Announcements and results","Admin dashboard"],tech:["React","Node.js","Firebase"],proj:["CPEC Saint Babeth TSS"],qs:mk("What does your school need?",["Public website","Student records","Results and reports","Everything above"],["Student records","Results","Announcements","Fees tracking","Teacher accounts"])},
+  {id:"misai",name:"Management Information System with Embedded AI",on:1,prices:{starter:5000000} as Record<string,number>,desc:"Records, reports and daily operations in one system.",deliver:["Student and staff records","Announcements and results","Admin dashboard"],tech:["React","Node.js","Firebase"],proj:["CPEC Saint Babeth TSS"],qs:mk("What does your school need?",["Public website","Student records","Results and reports","Everything above"],["Student records","Results","Announcements","Fees tracking","Teacher accounts"])},
+  {id:"redesign",name:"Website Redesign and Maintenance",on:1,prices:{} as Record<string,number>,desc:"A fresh look or fixes for a site you already have.",deliver:["Modern redesign","Bug fixes","Monthly updates"],tech:["HTML","CSS","JavaScript","React"],proj:[],qs:mk("What do you need?",["Full redesign","Fixes and updates","Speed and mobile improvements","Ongoing maintenance"],["Mobile friendly","Faster loading","New pages","Content updates"])}]
+};

@@ -1,0 +1,5 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
+/* Prototype rules not yet converted. Delete this file once it is empty. */
+@import "../styles/prototype.css" layer(components);

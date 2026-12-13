@@ -45,7 +45,7 @@ const pc=$(".hpart"),px=pc&&pc.getContext("2d");
 let parts=[],PW=0,PH=0;
 function sizeParticles(){
  if(!pc)return;
- const dp=Math.min(devicePixelRatio||1,1.5);PW=hero.clientWidth;PH=hero.clientHeight;
+ const dp=Math.min(Math.min(devicePixelRatio||1,1.25),1.5);PW=hero.clientWidth;PH=hero.clientHeight;
  pc.width=PW*dp;pc.height=PH*dp;px.setTransform(dp,0,0,dp,0,0);
  const n=Math.max(16,Math.min(44,Math.round(PW*PH/42000)));
  parts=Array.from({length:n},()=>({x:rnd()*PW,y:rnd()*PH,r:.6+rnd()*1.7,vy:5+rnd()*16,vx:(rnd()-.5)*6,tw:.6+rnd()*1.6,ph:rnd()*TAU,w:rnd()<.3}))}
@@ -86,7 +86,7 @@ const ic=ICON_PLACEMENT.filter(([n])=>ICONS[n]).map(([n,ring,ph],i)=>{
 
 function build(){
  S=sb.offsetWidth;if(!S)return;
- dp=Math.min(devicePixelRatio||1,1.75);
+ dp=Math.min(Math.min(devicePixelRatio||1,1.25),1.75);
  for(const c of[cb,cf]){c.width=c.height=Math.round(S*dp)}
  const c=S/2,R=S*PR;
  gAtm=xb.createRadialGradient(c,c,R*.9,c,c,R*1.6);
@@ -193,6 +193,7 @@ function draw(t){
 let T=0,last=0,run=false,seen=true;
 function loop(ts){
  if(!run)return;
+ if(innerWidth<821&&ts-last<31){requestAnimationFrame(loop);return}
  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;T+=dt;
  draw(T);drawParticles(dt,T);requestAnimationFrame(loop)}
 function start(){if(run||reduce)return;run=true;last=performance.now();requestAnimationFrame(loop)}

@@ -10,7 +10,7 @@ $("#socC").innerHTML=[{n:"WhatsApp",h:wa||"WhatsApp",u:wa&&"https://wa.me/"+num(
 const demo=C.certificates.some(c=>c.demo);
 $("#stats").innerHTML=[[C.yearsExperience,"Years of experience","#e5192b"],[C.certificates.length,demo?"Certificates (demo)":"Certificates","#e5192b"],[C.projects.length,"Projects I worked on","#e5192b"]].map(([n,l,c],i)=>`<div class="stat3" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${["M4 6h16v14H4zM4 10h16M8 3v5M16 3v5","M12 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12M9 14l-2 7 5-3 5 3-2-7","M3 7h18v13H3zM8 7V4h8v3M3 12h18"][i]}"/></svg><b data-n="${+n}">${+n}</b><span>${l}</span></div>`).join("");
 /* certificates: horizontal auto scroll, swipeable */
-const set=d=>C.certificates.map((c,i)=>`<button type="button" class="cert" data-i="${i}" style="--i:${i}"${d?' tabindex="-1" aria-hidden="true"':""}><img src="${esc(c.img)}" alt=""><span>${esc(c.desc)}</span></button>`).join("");
+const set=d=>C.certificates.map((c,i)=>`<button type="button" class="cert" data-i="${i}" style="--i:${i}"${d?' tabindex="-1" aria-hidden="true"':""}><img loading="lazy" decoding="async" src="${esc(c.img)}" alt=""><span>${esc(c.desc)}</span></button>`).join("");
 const box=$("#certC"),big=$("#certBig");box.innerHTML=C.certificates.length?`<div class="certrun">${set(0)}${set(0).length?set(1)+set(1):""}</div>`:"";
 box.onclick=e=>{const b=e.target.closest(".cert");if(!b)return;const c=C.certificates[b.dataset.i];$("img",big).src=c.img;$("img",big).alt=$("p",big).textContent=c.desc;big.showModal()};
 $("button",big).onclick=()=>big.close();

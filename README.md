@@ -9,4 +9,3 @@
 - src/engine/          animations n'imikorere (code ya prototype)
 - src/styles/          style ya prototype + Tailwind (andika class na "tw:", urugero tw:flex)
 - src/app/            layout na page za Next.js
-"# portfolio" 

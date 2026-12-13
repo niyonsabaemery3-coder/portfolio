@@ -43,7 +43,7 @@ const WORDS=["Web Developer","Web App Builder","Mobile App Developer","UI/UX Des
   try{localStorage.setItem("theme",light?"light":"dark")}catch(e){}}
  const N=14;let W=0,H=0,L=0,seg=0,dp=1,ax=0,P=[],stretch=0,drag=false,run=false,pull=0,moved=0,restY=0;
  function build(){
-  W=box.clientWidth;H=box.clientHeight;dp=Math.min(devicePixelRatio||1,2);
+  W=box.clientWidth;H=box.clientHeight;dp=Math.min(Math.min(devicePixelRatio||1,1.25),2);
   cv.width=Math.round(W*dp);cv.height=Math.round((H+90)*dp);
   L=H-34;seg=L/N;ax=W/2;restY=L;
   P=Array.from({length:N+1},(_,i)=>({x:ax,y:i*seg,px:ax,py:i*seg}));

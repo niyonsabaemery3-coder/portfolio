@@ -43,7 +43,7 @@ const P=CONFIG.projects,ring=$("#ring"),psec=$("#projects"),stick=$(".stick"),sh
 psec.style.setProperty("--n",P.length);
 const href=p=>p.live||p.gh,tg=p=>href(p)?`a href="${esc(href(p))}" target="_blank" rel="noopener"`:"div",tc=p=>href(p)?"a":"div";
 // preview: 1) p.img (screenshot yawe) 2) screenshot y'urubuga ruri live 3) igishushanyo
-const pic=p=>`<div class="shot"><div class="mock" aria-hidden="true"><u></u><b></b><s></s><s></s><s></s></div>${p.img?`<img class="ok" alt="Preview of ${esc(p.n)}" src="${esc(p.img)}" onerror="this.remove()">`:p.live?`<img alt="Preview of ${esc(p.n)}" src="${shot(p.live)}" onload="shotCheck(this)" onerror="this.remove()">`:""}</div>`;
+const pic=p=>`<div class="shot"><div class="mock" aria-hidden="true"><u></u><b></b><s></s><s></s><s></s></div>${p.img?`<img class="ok" alt="Preview of ${esc(p.n)}" src="${esc(p.img)}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback}else this.remove()">`:p.live?`<img loading="lazy" decoding="async" alt="Preview of ${esc(p.n)}" src="${p.img||shot(p.live)}" data-fallback="${shot(p.live)}" onload="shotCheck(this)" onerror="this.remove()">`:""}</div>`;
 // mshots ibanza gutanga ifoto ya "loading" (400px): twongera kugerageza
 window.shotCheck=i=>{if(i.naturalWidth>400){i.classList.add("ok");return}const n=+i.dataset.n||0;if(n<6){i.dataset.n=n+1;setTimeout(()=>{i.src=i.src.split("&r=")[0]+"&r="+(n+1)},3000+n*2000)}};
 ring.innerHTML=`<div class="orbit">`+P.map(p=>`<${tg(p)} class="rc">${pic(p)}<div class="pb"><b>${esc(p.n)}</b><span>${p.live?"Open":p.gh?"GitHub":"No link"}</span></div></${tc(p)}>`).join("")+`</div>`;

@@ -1,0 +1,27 @@
+{
+  "rules": {
+    "status": {
+      ".read": "auth != null",
+      ".write": "auth.token.admin === true"
+    },
+    "meta": {
+      ".read": "auth.token.admin === true",
+      "$uid": {
+        ".read": "auth.uid === $uid",
+        ".write": "auth.uid === $uid || auth.token.admin === true"
+      }
+    },
+    "chats": {
+      ".read": "auth.token.admin === true",
+      "$uid": {
+        ".read": "auth.uid === $uid",
+        "messages": {
+          "$id": {
+            ".write": "!data.exists() && (auth.uid === $uid || auth.token.admin === true)",
+            ".validate": "newData.hasChildren(['from','text','at']) && newData.child('text').isString() && newData.child('text').val().length <= 2000 && (auth.token.admin === true || newData.child('from').val() !== 'admin')"
+          }
+        }
+      }
+    }
+  }
+}

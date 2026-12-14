@@ -1,3 +1,3 @@
 import type { NextConfig } from "next";
-const config: NextConfig = { output: "export", reactStrictMode: false };
+const config: NextConfig = { reactStrictMode: false };
 export default config;

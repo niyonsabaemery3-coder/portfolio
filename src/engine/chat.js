@@ -4,7 +4,7 @@ const { CONFIG, $, $$, esc, reduce, lenis, LOGO, num, fmt, openFlow } = ctx;
 (()=>{"use strict";
 const ChatStore={ // API: list(room), send(msg)
  async list(room){try{return JSON.parse(localStorage.getItem("chat:"+room))||[]}catch(e){return[]}},
- async send(m){const a=await this.list(m.room);a.push(m);try{localStorage.setItem("chat:"+m.room,JSON.stringify(a.slice(-200)))}catch(e){}return m}};
+ async send(m){if(m.from==="me")fetch("/api/messages",{method:"POST",body:JSON.stringify({text:m.text,source:"chat"})}).catch(()=>{});const a=await this.list(m.room);a.push(m);try{localStorage.setItem("chat:"+m.room,JSON.stringify(a.slice(-200)))}catch(e){}return m}};
 const ROOM="visitor";
 const el=document.createElement("div");el.className="chat";
 el.innerHTML=`<section class="chat__box" role="dialog" aria-label="Chat with Emery" hidden>

@@ -1,7 +1,19 @@
-import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { createSign } from "node:crypto";
 import { isAdmin, limited } from "@/lib/auth";
 import { notify } from "@/lib/push";
+
+const b64 = (v: object) => Buffer.from(JSON.stringify(v)).toString("base64url");
+
+/** A Firebase custom token is a JWT signed with the service-account key: no extra library needed. */
+function customToken(account: { client_email: string; private_key: string }, uid: string, claims: object) {
+  const now = Math.floor(Date.now() / 1000);
+  const body = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
+    iss: account.client_email, sub: account.client_email,
+    aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
+    iat: now, exp: now + 3600, uid, claims,
+  })}`;
+  return `${body}.${createSign("RSA-SHA256").update(body).sign(account.private_key, "base64url")}`;
+}
 
 /** Gives the signed-in dashboard a Firebase token with admin rights. */
 export async function GET() {
@@ -11,12 +23,9 @@ export async function GET() {
   let account;
   try { account = JSON.parse(json); } catch { return Response.json({ error: "FIREBASE_SERVICE_ACCOUNT is not valid JSON (paste the whole key file on one line)" }, { status: 500 }); }
   try {
-    const app = getApps()[0] ?? initializeApp({ credential: cert(account) });
-    return Response.json({ token: await getAuth(app).createCustomToken("admin", { admin: true }) });
-  } catch (e) {
-    // Only the error code, never the key itself.
-    const code = (e as { code?: string }).code;
-    return Response.json({ error: `Could not create the token${code ? ` (${code})` : ""}. Check that the key belongs to this Firebase project.` }, { status: 500 });
+    return Response.json({ token: customToken(account, "admin", { admin: true }) });
+  } catch {
+    return Response.json({ error: "The private key in FIREBASE_SERVICE_ACCOUNT could not be used. Download a fresh key and paste the whole file." }, { status: 500 });
   }
 }
 /** Phone alert for a new visitor message. */

@@ -5,11 +5,19 @@ import { notify } from "@/lib/push";
 
 /** Gives the signed-in dashboard a Firebase token with admin rights. */
 export async function GET() {
-  if (!(await isAdmin())) return new Response(null, { status: 401 });
+  if (!(await isAdmin())) return Response.json({ error: "Not signed in as admin" }, { status: 401 });
   const json = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!json) return new Response(null, { status: 503 });
-  const app = getApps()[0] ?? initializeApp({ credential: cert(JSON.parse(json)) });
-  return Response.json({ token: await getAuth(app).createCustomToken("admin", { admin: true }) });
+  if (!json) return Response.json({ error: "FIREBASE_SERVICE_ACCOUNT is missing on the server" }, { status: 503 });
+  let account;
+  try { account = JSON.parse(json); } catch { return Response.json({ error: "FIREBASE_SERVICE_ACCOUNT is not valid JSON (paste the whole key file on one line)" }, { status: 500 }); }
+  try {
+    const app = getApps()[0] ?? initializeApp({ credential: cert(account) });
+    return Response.json({ token: await getAuth(app).createCustomToken("admin", { admin: true }) });
+  } catch (e) {
+    // Only the error code, never the key itself.
+    const code = (e as { code?: string }).code;
+    return Response.json({ error: `Could not create the token${code ? ` (${code})` : ""}. Check that the key belongs to this Firebase project.` }, { status: 500 });
+  }
 }
 /** Phone alert for a new visitor message. */
 export async function POST(req: Request) {

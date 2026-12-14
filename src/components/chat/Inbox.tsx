@@ -17,9 +17,10 @@ export default function Inbox() {
     let off: (() => void)[] = [], stopped = false;
     (async () => {
       const r = await fetch("/api/chat");
-      if (!r.ok) throw new Error();
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || `Server answered ${r.status}`);
       const { auth, db } = firebase();
-      await signInWithCustomToken(auth, (await r.json()).token);
+      await signInWithCustomToken(auth, body.token);
       if (stopped) return;
       const me = ref(db, "status/admin");
       off = [
@@ -31,7 +32,7 @@ export default function Inbox() {
           setState("");
         }),
       ];
-    })().catch(() => setState("Chat could not connect. Check the Firebase settings."));
+    })().catch((e: { code?: string; message?: string }) => setState(`Chat could not connect: ${e.code || e.message || "unknown error"}`));
     return () => { stopped = true; off.forEach((f) => f()); if (firebase().auth.currentUser) void set(ref(firebase().db, "status/admin"), false); };
   }, []);
 

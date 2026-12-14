@@ -28,6 +28,7 @@ export async function GET() {
     return Response.json({ error: "The private key in FIREBASE_SERVICE_ACCOUNT could not be used. Download a fresh key and paste the whole file." }, { status: 500 });
   }
 }
+
 /** Phone alert for a new visitor message. */
 export async function POST(req: Request) {
   if (limited(req, "chat", 5)) return new Response(null, { status: 429 });
